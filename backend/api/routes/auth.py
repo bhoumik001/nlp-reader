@@ -131,6 +131,21 @@ async def login(
     )
 
     user = result.scalar_one_or_none()
+    print(
+    "LOGIN DEBUG:",
+    {
+        "user_found": user is not None,
+        "user_active": user.is_active if user else None,
+        "password_valid": (
+            verify_password(
+                request.password,
+                user.password_hash,
+            )
+            if user
+            else None
+        ),
+    }
+)
 
     # Failed login attempt.
     if (
