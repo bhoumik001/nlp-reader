@@ -76,3 +76,6 @@ async def root():
         "status": "running",
         "supported_languages": settings.SUPPORTED_LANGUAGES,
     }
+@app.get("/healthz")
+async def healthz():
+    return {"status": "ok"}
