@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NLP Reader — Upgrade to Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f0f1a;
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 48px;
+            border-bottom: 1px solid #2d2d44;
+            background: #13131f;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #a78bfa;
+            text-decoration: none;
+        }
+
+        .btn-back {
+            background: #1e1e30;
+            border: 1px solid #2d2d44;
+            color: #a0aec0;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-back:hover {
+            border-color: #7c3aed;
+            color: #a78bfa;
+        }
+
+        /* MAIN */
+        .main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 24px;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .page-title h1 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .page-title h1 span {
+            background: linear-gradient(135deg, #a78bfa, #60a5fa);
+            -background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-title p {
+            color: #718096;
+            font-size: 16px;
+        }
+
+        /* PLANS */
+        .plans {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .plan-card {
+            background: #1a1a2e;
+            border: 1px solid #2d2d44;
+            border-radius: 16px;
+            padding: 32px;
+            position: relative;
+        }
+
+        .plan-card.popular {
+            border-color: #7c3aed;
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #7c3aed, #4f46e5);
+            color: white;
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .plan-name {
+            font-size: 14px;
+            color: #718096;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .plan-price {
+            font-size: 48px;
+            font-weight: 700;
+            color: #e2e8f0;
+            margin-bottom: 4px;
+        }
+
+        .plan-price span {
+            font-size: 16px;
+            color: #718096;
+            font-weight: 400;
+        }
+
+        .plan-desc {
+            color: #718096;
+            font-size: 13px;
+            margin-bottom: 24px;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-bottom: 32px;
+        }
+
+        .plan-features li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            font-size: 14px;
+            color: #a0aec0;
+            border-bottom: 1px solid #2d2d44;
+        }
+
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+
+        .check {
+            color: #a78bfa;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .cross {
+            color: #4a5568;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .btn-plan {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            border: none;
+            transition: opacity 0.2s;
+        }
+
+        .btn-free {
+            background: #1e1e30;
+            color: #a0aec0;
+            border: 1px solid #2d2d44;
+        }
+
+        .btn-pro {
+            background: linear-gradient(135deg, #7c3aed, #4f46e5);
+            color: white;
+        }
+
+        .btn-plan:hover {
+            opacity: 0.9;
+        }
+
+        /* FEATURES */
+        .features-section {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .features-section h2 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 32px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .feature-item {
+            background: #1a1a2e;
+            border: 1px solid #2d2d44;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: left;
+        }
+
+        .feature-item-icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .feature-item h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .feature-item p {
+            font-size: 13px;
+            color: #718096;
+            line-height: 1.5;
+        }
+
+        /* FAQ */
+        .faq-section {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .faq-section h2 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .faq-item {
+            background: #1a1a2e;
+            border: 1px solid #2d2d44;
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+
+        .faq-item h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        .faq-item p {
+            font-size: 13px;
+            color: #718096;
+            margin-top: 8px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <div class="header">
+        <a href="index.html" class="logo">🧠 NLP Reader</a>
+        <button class="btn-back" onclick="window.location.href='index.html'">
+            ← Back to Dashboard
+        </button>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <!-- Title -->
+        <div class="page-title">
+            <h1>Choose Your <span>Plan</span></h1>
+            <p>Start for free, upgrade when you need more.</p>
+        </div>
+
+        <!-- Plans -->
+        <div class="plans">
+
+            <!-- Free Plan -->
+            <div class="plan-card">
+                <div class="plan-name">Free</div>
+                <div class="plan-price">$0 <span>/month</span></div>
+                <div class="plan-desc">Perfect for trying out NLP Reader</div>
+
+                <ul class="plan-features">
+                    <li><span class="check">✓</span> 10 analyses per hour</li>
+                    <li><span class="check">✓</span> 5 languages support</li>
+                    <li><span class="check">✓</span> Grammar checker</li>
+                    <li><span class="check">✓</span> Pronunciation guide</li>
+                    <li><span class="cross">✗</span> PDF upload</li>
+                    <li><span class="cross">✗</span> Color coded text</li>
+                    <li><span class="cross">✗</span> Export as PDF</li>
+                    <li><span class="cross">✗</span> Priority support</li>
+                </ul>
+
+                <button class="btn-plan btn-free" onclick="window.location.href='index.html'">
+                    Continue Free
+                </button>
+            </div>
+
+            <!-- Pro Plan -->
+            <div class="plan-card popular">
+                <div class="popular-badge">⭐ Most Popular</div>
+                <div class="plan-name">Pro</div>
+                <div class="plan-price">$49 <span>/month</span></div>
+                <div class="plan-desc">Everything you need to master languages</div>
+
+                <ul class="plan-features">
+                    <li><span class="check">✓</span> Unlimited analyses</li>
+                    <li><span class="check">✓</span> 5 languages support</li>
+                    <li><span class="check">✓</span> Grammar checker</li>
+                    <li><span class="check">✓</span> Pronunciation guide</li>
+                    <li><span class="check">✓</span> PDF upload & analysis</li>
+                    <li><span class="check">✓</span> Color coded text</li>
+                    <li><span class="check">✓</span> Export as PDF</li>
+                    <li><span class="check">✓</span> Priority support</li>
+                </ul>
+
+                <button class="btn-plan btn-pro" onclick="upgradePlan()">
+                    Upgrade to Pro →
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Features -->
+        <div class="features-section">
+            <h2>Everything you need to learn languages</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-item-icon">🌍</div>
+                    <h4>5 Language Support</h4>
+                    <p>English, Hindi, Chinese, Japanese, Russian — all in one place</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-item-icon">📝</div>
+                    <h4>Grammar Checker</h4>
+                    <p>Instant grammar corrections with detailed explanations</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-item-icon">🎨</div>
+                    <h4>Color Coded Text</h4>
+                    <p>Visual POS tagging with tense detection</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-item-icon">🔊</div>
+                    <h4>Pronunciation Guide</h4>
+                    <p>IPA pronunciation with Text-to-Speech</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-item-icon">📄</div>
+                    <h4>PDF Analysis</h4>
+                    <p>Upload PDFs and analyze their content instantly</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-item-icon">📊</div>
+                    <h4>CEFR Scoring</h4>
+                    <p>A1 to C2 difficulty scoring for any text</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="faq-section">
+            <h2>Frequently Asked Questions</h2>
+
+            <div class="faq-item">
+                <h4>Can I cancel anytime?</h4>
+                <p>Yes! Cancel your subscription anytime. No questions asked.</p>
+            </div>
+            <div class="faq-item">
+                <h4>What payment methods are accepted?</h4>
+                <p>We accept all major credit cards via Stripe — Visa, Mastercard, Amex.</p>
+            </div>
+            <div class="faq-item">
+                <h4>Is my data secure?</h4>
+                <p>Yes! All data is encrypted. We never store your text analyses permanently.</p>
+            </div>
+            <div class="faq-item">
+                <h4>Do you offer refunds?</h4>
+                <p>Yes! 7-day money-back guarantee if you're not satisfied.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const API = "http://localhost:8000/api/v1";
+        const token = localStorage.getItem("token");
+
+        if (!token) {
+            window.location.href = "login.html";
+        }
+
+        async function upgradePlan() {
+            const btn = document.querySelector(".btn-pro");
+            btn.textContent = "Processing...";
+            btn.disabled = true;
+
+            try {
+                const res = await fetch(`${API}/billing/create-checkout`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`
+                    }
+                });
+
+                const data = await res.json();
+                if (data.success) {
+                    window.location.href = data.checkout_url;
+                } else {
+                    alert("Error: " + data.detail);
+                }
+            } catch (err) {
+                alert("Server error!");
+            }
+
+            btn.textContent = "Upgrade to Pro →";
+            btn.disabled = false;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NLP Reader</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dark">
+
+    <!-- MAIN DASHBOARD -->
+    <div id="dashboard" style="display:none;">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <span class="logo-icon">🧠</span>
+                <div>
+                    <h2>NLP Reader</h2>
+                    <p>Read. Analyze. Learn.</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a class="nav-item active" onclick="showPage('dashboard')">
+                    <span>📊</span> Dashboard
+                </a>
+                <a class="nav-item" onclick="showPage('analyzer')">
+                    <span>🔍</span> Text Analyzer
+                </a>
+                <a class="nav-item" onclick="showPage('grammar')">
+                    <span>📝</span> Grammar Checker
+                </a>
+                <a class="nav-item" onclick="showPage('pdf')">
+                    <span>📄</span> PDF Analyzer
+                </a>
+                <a class="nav-item" onclick="showPage('vocabulary')">
+                    <span>📖</span> Vocabulary
+                </a>
+                <a class="nav-item" onclick="showPage('pronunciation')">
+                    <span>🔊</span> Pronunciation
+                </a>
+                <a class="nav-item" onclick="showPage('colortext')">
+                    <span>🎨</span> Color Text
+                </a>
+                <a class="nav-item" onclick="showPage('image')">
+                    <span>🖼️</span> Image Scene
+                </a>
+            </nav>
+
+            <!-- Upgrade Card -->
+            <div id="upgradeCard" class="upgrade-card">
+                <span>👑</span>
+                <h4>Upgrade to Premium</h4>
+                <p>Unlock all features and boost your learning.</p>
+                <button class="btn-upgrade" onclick="upgradePlan()">
+                    Upgrade $49/mo
+                </button>
+            </div>
+
+            <!-- User Info -->
+            <div class="sidebar-user">
+                <div class="user-avatar">U</div>
+                <div class="user-info">
+                    <p id="sidebarEmail">user@email.com</p>
+                    <span id="sidebarPlan" class="plan-badge free">Free</span>
+                </div>
+                <button onclick="logout()" class="btn-logout">↩</button>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOP BAR -->
+            <header class="topbar">
+                <div>
+                    <h1 id="pageTitle">Dashboard</h1>
+                    <p id="pageSubtitle">Continue your language learning journey.</p>
+                </div>
+                <div class="topbar-right">
+                    <div id="premiumBadge" style="display:none;" class="premium-badge">
+                        👑 Premium
+                    </div>
+                    <select id="languageSelect" class="lang-select">
+                        <option value="">🌐 Auto</option>
+                        <option value="en">🇬🇧 EN</option>
+                        <option value="hi">🇮🇳 HI</option>
+                        <option value="zh">🇨🇳 ZH</option>
+                        <option value="ja">🇯🇵 JA</option>
+                        <option value="ru">🇷🇺 RU</option>
+                    </select>
+                </div>
+            </header>
+
+            <!-- PAGES -->
+
+            <!-- Dashboard Page -->
+            <div id="page-dashboard" class="page active">
+                <div class="dashboard-grid">
+
+                    <!-- Analyze Card -->
+                    <div class="analyze-card">
+                        <div class="analyze-left">
+                            <h3>Analyze Any Text</h3>
+                            <p>Paste text, upload a file, or enter a URL to get started.</p>
+                            <textarea id="inputText" placeholder="Paste your text here..."></textarea>
+                            <div class="analyze-buttons">
+                                <button class="btn-primary" onclick="analyze()">
+                                    ✨ Analyze Text
+                                </button>
+                                <button class="btn-secondary" onclick="showPage('pdf')">
+                                    📄 Upload PDF
+                                </button>
+                            </div>
+                        </div>
+                        <div class="analyze-right">
+                            <div class="analyze-illustration">📚</div>
+                        </div>
+                    </div>
+
+                    <!-- Stats Card -->
+                    <div class="stats-card">
+                        <h3>Your Statistics</h3>
+                        <div class="score-circle">
+                            <span id="overallScore">0</span>
+                            <small>Texts Analyzed</small>
+                        </div>
+                        <div class="stats-list">
+                            <div class="stat-row">
+                                <span>📄 Texts Analyzed</span>
+                                <strong id="statTexts">0</strong>
+                            </div>
+                            <div class="stat-row">
+                                <span>📖 Words Learned</span>
+                                <strong id="statWords">0</strong>
+                            </div>
+                            <div class="stat-row">
+                                <span>🔊 Pronunciations</span>
+                                <strong id="statPron">0</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Feature Cards -->
+                    <div class="feature-cards">
+                        <div class="feature-card" onclick="showPage('grammar')">
+                            <div class="feature-icon green">📝</div>
+                            <h4>Grammar Checker</h4>
+                            <p>Check grammar, syntax and sentence structure</p>
+                            <span>→</span>
+                        </div>
+                        <div class="feature-card" onclick="showPage('pdf')">
+                            <div class="feature-icon red">📄</div>
+                            <h4>PDF Analyzer</h4>
+                            <p>Analyze PDFs and extract insights</p>
+                            <span>→</span>
+                        </div>
+                        <div class="feature-card" onclick="showPage('vocabulary')">
+                            <div class="feature-icon orange">📖</div>
+                            <h4>Vocabulary Builder</h4>
+                            <p>Learn new words and improve vocabulary</p>
+                            <span>→</span>
+                        </div>
+                        <div class="feature-card" onclick="showPage('pronunciation')">
+                            <div class="feature-icon blue">🔊</div>
+                            <h4>Pronunciation</h4>
+                            <p>Listen to text pronunciation</p>
+                            <span>→</span>
+                        </div>
+                    </div>
+
+                    <!-- Results Card -->
+                    <div id="resultsCard" class="results-card" style="display:none;">
+                        <h3>Analysis Results</h3>
+                        <div class="results-grid">
+                            <div class="result-item">
+                                <label>Language</label>
+                                <p id="resultLanguage"></p>
+                            </div>
+                            <div class="result-item">
+                                <label>Difficulty</label>
+                                <p id="resultCEFR"></p>
+                            </div>
+                            <div class="result-item">
+                                <label>Total Words</label>
+                                <p id="resultVocab"></p>
+                            </div>
+                            <div class="result-item">
+                                <label>Richness</label>
+                                <p id="resultRichness"></p>
+                            </div>
+                        </div>
+                        <div class="tokens-section">
+                            <label>Tokens</label>
+                            <div id="resultTokens"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Grammar Page -->
+            <div id="page-grammar" class="page">
+                <div class="page-card">
+                    <h3>📝 Grammar Checker</h3>
+                    <p>Check your English grammar instantly!</p>
+                    <textarea id="grammarInput" placeholder="Enter text to check grammar..." rows="8"></textarea>
+                    <button class="btn-primary" onclick="checkGrammar()">✅ Check Grammar</button>
+                    <div id="grammarResults" style="display:none;">
+                        <div id="grammarScore"></div>
+                        <div id="grammarErrors"></div>
+                        <div id="grammarCorrected"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PDF Page -->
+            <div id="page-pdf" class="page">
+                <div class="page-card">
+                    <h3>📄 PDF Analyzer</h3>
+                    <p>Upload a PDF and analyze its text!</p>
+                    <div class="file-upload">
+                        <input type="file" id="pdfInput" accept=".pdf">
+                    </div>
+                    <button class="btn-primary" onclick="uploadPDF()">📄 Extract & Analyze</button>
+                    <div id="pdfResults" style="display:none;">
+                        <div class="result-item">
+                            <p id="pdfInfo"></p>
+                        </div>
+                        <div class="result-item">
+                            <label>Preview</label>
+                            <p id="pdfPreview"></p>
+                        </div>
+                        <button class="btn-secondary" onclick="analyzePDFText()">
+                            🔍 Analyze Extracted Text
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vocabulary Page -->
+            <div id="page-vocabulary" class="page">
+                <div class="page-card">
+                    <h3>📖 Vocabulary Builder</h3>
+                    <p>Analyze text vocabulary and word frequency!</p>
+                    <textarea id="vocabInput" placeholder="Enter text..." rows="6"></textarea>
+                    <button class="btn-primary" onclick="analyzeVocab()">📖 Analyze Vocabulary</button>
+                    <div id="vocabResults" style="display:none;"></div>
+                </div>
+            </div>
+
+            <!-- Pronunciation Page -->
+            <div id="page-pronunciation" class="page">
+                <div class="page-card">
+                    <h3>🔊 Pronunciation Guide</h3>
+                    <p>Learn how to pronounce any English word!</p>
+                    <div class="input-row">
+                        <input type="text" id="pronunciationWord" placeholder="Enter a word...">
+                        <button class="btn-primary" onclick="getPronunciation()">🔊 Get Pronunciation</button>
+                    </div>
+                    <div id="pronunciationResult" style="display:none;">
+                        <div class="result-item">
+                            <h3 id="pronWord"></h3>
+                            <p id="pronPhones"></p>
+                            <p id="pronSyllables"></p>
+                            <p id="pronStress"></p>
+                            <div id="pronRhymes"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Color Text Page -->
+            <div id="page-colortext" class="page">
+                <div class="page-card">
+                    <h3>🎨 Color Coded Text</h3>
+                    <p>Nouns, Verbs, Adjectives — all color coded!</p>
+                    <textarea id="posInput" placeholder="Enter text..." rows="6"></textarea>
+                    <button class="btn-primary" onclick="tagPOS()">🎨 Color Code Text</button>
+                    <div id="posLegend" style="display:none;">
+                        <div class="legend-container">
+                            <span class="legend-item" style="background:#FFD700">Noun</span>
+                            <span class="legend-item" style="background:#FFA500">Proper Noun</span>
+                            <span class="legend-item" style="background:#60A5FA">Verb</span>
+                            <span class="legend-item" style="background:#86EFAC">Adjective</span>
+                            <span class="legend-item" style="background:#D8B4FE">Adverb</span>
+                            <span class="legend-item" style="background:#FCA5A5">Pronoun</span>
+                            <span class="legend-item" style="background:#FCD34D">Preposition</span>
+                            <span class="legend-item" style="background:#6EE7B7">Conjunction</span>
+                        </div>
+                    </div>
+                    <div id="posOutput" style="display:none;">
+                        <div id="posColoredText"></div>
+                    </div>
+                    <div id="posStats" style="display:none;">
+                        <div id="posStatsContent"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Image Page -->
+            <div id="page-image" class="page">
+                <div class="page-card">
+                    <h3>🖼️ Image → Novel Scene</h3>
+                    <p>Upload an image and get a novel-style description!</p>
+                    <div class="file-upload">
+                        <input type="file" id="imageInput" accept="image/*">
+                    </div>
+                    <button class="btn-primary" onclick="analyzeImage()">✨ Generate Novel Scene</button>
+                    <div id="imagePreview"></div>
+                    <div id="novelOutput" style="display:none;">
+                        <h4>📖 Novel Scene:</h4>
+                        <p id="novelText"></p>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Definition Card -->
+    <div id="definitionCard" style="display:none;">
+        <div class="def-header">
+            <h3 id="defWord"></h3>
+            <button onclick="closeDefinition()">✕</button>
+        </div>
+        <p id="defType"></p>
+        <p id="defMeaning"></p>
+        <p id="defExample"></p>
+    </div>
+
+    <!-- Tense Tooltip -->
+    <div id="tenseTooltip"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
