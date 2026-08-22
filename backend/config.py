@@ -19,7 +19,7 @@ class Settings(BaseSettings):
         "http://localhost:5500",
         "http://127.0.0.1:5500",
         "https://nlp-reader-1.onrender.com",
-        ]
+    ]
 
     # Database
     DATABASE_URL: str = "sqlite+aiosqlite:///./nlp_reader.db"
