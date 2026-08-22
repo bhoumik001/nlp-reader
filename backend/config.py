@@ -18,7 +18,8 @@ class Settings(BaseSettings):
     CORS_ORIGINS: List[str] = [
         "http://localhost:5500",
         "http://127.0.0.1:5500",
-    ]
+        "https://nlp-reader-1.onrender.com",
+        ]
 
     # Database
     DATABASE_URL: str = "sqlite+aiosqlite:///./nlp_reader.db"
@@ -38,7 +39,7 @@ class Settings(BaseSettings):
     STRIPE_WEBHOOK_SECRET: str = ""
 
     # Frontend
-    FRONTEND_URL: str = "http://localhost:5500"
+    FRONTEND_URL: str = "https://nlp-reader-1.onrender.com"
 
     # Pydantic Settings configuration
     model_config = SettingsConfigDict(
