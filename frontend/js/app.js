@@ -1,4 +1,4 @@
-const API = "http://localhost:8000/api/v1";
+const API = "https://nlp-reader.onrender.com/api/v1";
 let token = localStorage.getItem("token") || "";
 
 // ── INIT ──
