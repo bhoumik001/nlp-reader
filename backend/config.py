@@ -16,9 +16,9 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 1440
 
     CORS_ORIGINS: List[str] = [
-        "http://localhost:5500",
-        "http://127.0.0.1:5500",
-        "https://nlp-reader-1.onrender.com",
+    "https://nlp-reader-1.onrender.com",
+    "http://localhost:5500",
+    "http://127.0.0.1:5500",
     ]
 
     # Database
