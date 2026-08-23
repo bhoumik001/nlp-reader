@@ -11,6 +11,8 @@ from fastapi import (
     status,
 )
 
+from starlette.concurrency import run_in_threadpool
+
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from pydantic import (
@@ -119,8 +121,10 @@ async def check_grammar(
 
     try:
 
-        result = grammar_checker.check(text)
-
+        result = await run_in_threadpool(
+            grammar_checker.check,
+            text,
+        )
     except Exception:
 
         raise HTTPException(
